@@ -9,19 +9,19 @@ export const CH6_SEMICONDUCTOR: PhysicsTypeItem[] = [
     examFocus: 'both',
     examTags: ['JnU A 24-25 S3, 15-16 (২টি MCQ)', 'AGRI GST 19-20 (MCQ)'],
     speedShortcut:
-      '**P-type (৩-যোজী)** = ব-আ-গ্যা-ই ($\\text{B, Al, Ga, In}$); **N-type (৫-যোজী)** = না-পা-আস-সাব-বি ($\\text{N, P, As, Sb, Bi}$); $\\text{SiAs}$ = Extrinsic, একক $\\text{As}$ = নয়!',
+      'খাঁটি $\\text{Si/Ge}$ হলো ৪-যোজী; **p-type (৩-যোজী, ১ কম):** **"বড় আলু গাজর ইন থালা"** ($\\text{B, Al, Ga, In, Tl}$); **n-type (৫-যোজী, ১ বেশি):** **"নিউজিল্যান্ড পাকিস্তান অস্ট্রেলিয়া সব বিদায়"** ($\\text{N, P, As, Sb, Bi}$); $\\text{SiAs}$ = Extrinsic, একক $\\text{As}$ = নয়!',
     formulas: [
       {
         id: '26-1',
         label: 'বিশুদ্ধ (Intrinsic) অর্ধপরিবাহী (গ্রুপ ১৪)',
         latex: '\\begin{gathered} \\text{খাঁটি } \\text{Si}, \\; \\text{Ge} \\\\[4pt] n_e = n_h \\;(\\text{ইলেকট্রন = হোল}) \\end{gathered}',
-        note: 'খাঁটি $\\text{Si}$ বা $\\text{Ge}$ হলো Intrinsic (অপদ্রব্যহীন)',
+        note: 'খাঁটি $\\text{Si}$ বা $\\text{Ge}$ হলো Intrinsic (অপদ্রব্যহীন, ৪-যোজী)',
       },
       {
         id: '26-2',
         label: 'বহির্জাত (Extrinsic): p-type বনাম n-type নেমোনিক',
-        latex: '\\begin{gathered} \\text{p-type (৩-যোজী):} \\\\[2pt] \\text{ব-আ-গ্যা-ই (B, Al, Ga, In)} \\\\[4pt] \\text{n-type (৫-যোজী):} \\\\[2pt] \\text{না-পা-আস-সাব-বি} \\\\[2pt] (\\text{N, P, As, Sb, Bi}) \\end{gathered}',
-        note: 'p-type তৈরিতে বোরন ($\\text{B}$) [AGRI GST 19-20]; n-type-এ সংখ্যাগুরু ইলেকট্রন',
+        latex: '\\begin{gathered} \\small\\text{p-type (৩-যোজী): B, Al, Ga, In, Tl} \\\\[2pt] \\small\\text{“বড় আলু গাজর ইন থালা”} \\\\[5pt] \\small\\text{n-type (৫-যোজী): N, P, As, Sb, Bi} \\\\[2pt] \\small\\text{“নিউজিল্যান্ড পাকিস্তান অস্ট্রেলিয়া} \\\\[1pt] \\small\\text{সব বিদায়”} \\end{gathered}',
+        note: 'খাঁটি $\\text{Si/Ge}$ হলো ৪-যোজী; **p-type** (Positive/ঘাটতি) = ১ কম (**৩-যোজী**, যেমন $\\text{B}$ [AGRI GST 19-20]), আর **n-type** (Negative/বাড়তি) = ১ বেশি (**৫-যোজী**)।',
       },
       {
         id: '26-3',
@@ -33,7 +33,8 @@ export const CH6_SEMICONDUCTOR: PhysicsTypeItem[] = [
     whenAndUnits: [
       'অপশনে **বহির্জাত (Extrinsic)** অর্ধপরিবাহী চাইলে এমন একটি ডোপিত সংমিশ্রণ খুঁজবে যেখানে $\\text{Si}$ বা $\\text{Ge}$-এর সাথে ত্রিযোজী বা পঞ্চযোজী মৌল যুক্ত আছে (যেমন $\\text{SiAs}$, $\\text{GeB}$, $\\text{SiP}$)।',
       'যদি অপশনে কেবল একক মৌল ($\\text{Si}$, $\\text{Ge}$, $\\text{As}$) ও **"কোনোটিই নয়"** থাকে, তবে $\\text{As}$ কখনোই Extrinsic semiconductor নয়—সঠিক উত্তর হবে **"কোনোটিই নয়"**!',
-      'p-type (গ্রহীতা/হোল) = **"ব-আ-গ্যা-ই"** ($\\text{B, Al, Ga, In}$); n-type (দাতা/ইলেকট্রন) = **"না-পা-আস-সাব-বি"** ($\\text{N, P, As, Sb, Bi}$)।',
+      '**১-সেকেন্ড লজিক:** খাঁটি $\\text{Si/Ge}$ হলো ৪-যোজী; **p-type** (Positive/ঘাটতি) = ১ কম (**৩-যোজী**), আর **n-type** (Negative/বাড়তি) = ১ বেশি (**৫-যোজী**)।',
+      '**ক্লাসিক নেমোনিক:** p-type (৩-যোজী/গ্রহীতা/হোল) = **"বড় আলু গাজর ইন থালা"** ($\\text{B, Al, Ga, In, Tl}$); n-type (৫-যোজী/দাতা/ইলেকট্রন) = **"নিউজিল্যান্ড পাকিস্তান অস্ট্রেলিয়া সব বিদায়"** ($\\text{N, P, As, Sb, Bi}$)।',
     ],
     basicDerivation:
       'খাঁটি সিলিকন ($\\text{Si}$) বা জার্মেনিয়ামের ($\\text{Ge}$) প্রতিটি পরমাণুর ৪টি যোজ্যতা ইলেকট্রন থাকে—এগুলো বিশুদ্ধ (Intrinsic) অর্ধপরিবাহী। এদের পরিবাহিতা বাড়াতে ত্রিযোজী অপদ্রব্য (যেমন বোরন $\\text{B}$) মেশালে ইলেকট্রনের ঘাটতি তথা **হোল** তৈরি হয় (p-type), আর পঞ্চযোজী অপদ্রব্য (যেমন আর্সেনিক $\\text{As}$) মেশালে অতিরিক্ত মুক্ত **ইলেকট্রন** তৈরি হয় (n-type)। ডোপিত যৌগিক ক্রিস্টাল (যেমন $\\text{SiAs}$)-ই বহির্জাত অর্ধপরিবাহী, একা $\\text{As}$ শুধু একটি অপদ্রব্য মৌল।',
@@ -59,7 +60,7 @@ export const CH6_SEMICONDUCTOR: PhysicsTypeItem[] = [
         steps: [
           {
             label: 'ধাপ ১ (নেমোনিক যাচাই)',
-            content: 'p-type তৈরিতে লাগে ত্রিযোজী (গ্রুপ ১৩) মৌল: **ব-আ-গ্যা-ই** ($\\text{B, Al, Ga, In}$)।',
+            content: 'p-type তৈরিতে লাগে ত্রিযোজী (গ্রুপ ১৩) মৌল: **"বড় আলু গাজর ইন থালা"** ($\\text{B, Al, Ga, In, Tl}$)।',
           },
           {
             label: 'ধাপ ২ (সিদ্ধান্ত)',

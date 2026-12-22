@@ -1,6 +1,6 @@
 # JnU 'A' + Agri GST Physics — Complete Shortcuts, Formulas & Tips Audit
 
-> Auto-synced directly from `src/data/ch*.ts` (including upgraded `ch4_matter_properties.ts` and `ch5_physical_optics.ts`).
+> Auto-synced directly from `src/data/ch*.ts` (including upgraded `ch4_matter_properties.ts`, `ch5_physical_optics.ts`, and `ch6_semiconductor.ts`).
 > Total Coverage: **11 Chapters** | **61 Master Types**
 
 ## Chapter Index
@@ -771,7 +771,7 @@
    - **Sub-note:** $\alpha, \beta,$ ক্যাথোড = চার্জযুক্ত কণা (তড়িৎচৌম্বক তরঙ্গ আধানহীন); শব্দ/আল্ট্রাসাউন্ড = যান্ত্রিক তরঙ্গ (মাধ্যম লাগে) [JnU A 24-25 S2 · AGRI GST 19-20]!
 3. **[24-3] শূন্যস্থানে তড়িৎচৌম্বকীয় তরঙ্গের বেগ ($c$)**
    - **Formula:** $\begin{gathered} c = \dfrac{1}{\sqrt{\mu_0\varepsilon_0}} = \dfrac{E_0}{B_0} \\[4pt] = 3\times 10^8\,\text{m s}^{-1} \end{gathered}$
-   - **Sub-note:** **$c = \frac{E_0}{B_0}$ ট্রিক:** নামেই উত্তর—**তড়িৎচৌম্বক** $\to$ তড়িৎ ($E_0$) আগে তাই উপরে, চৌম্বক ($B_0$) পরে তাই নিচে! (আধানহীন বলে বিচ্যুত হয় না)
+   - **Sub-note:** **$c = \frac{E_0}{B_0}$ ট্রিক:** তড়িৎ ($E_0$) আগে তাই উপরে, চৌম্বক ($B_0$) পরে তাই নিচে। **বেতার তরঙ্গ (Radio wave) ফাঁদ:** বেতার তরঙ্গ শব্দ নয়, এটি তড়িৎচৌম্বকীয় তরঙ্গ—তাই শূন্য মাধ্যমে বেতার, দৃশ্যমান আলো, এক্স-রেসহ **সব EM তরঙ্গের বেগ সমান ($3 \times 10^8\,\text{m s}^{-1}$)**। কেবল শব্দ/আল্ট্রাসাউন্ড শূন্য মাধ্যমে চলতে পারে না।
 
 #### ১০-সেকেন্ড শর্টকাট ও মনে রাখার কৌশল (`speedShortcut`)
 > **"Rich Men In Vegas Use X-ray Gadgets"** (Radio $\to$ Micro $\to$ Infrared/অবলোহিত $\to$ Visible/দৃশ্যমান $\to$ UV/অতিবেগুনি $\to$ X-ray $\to$ Gamma)—বাম থেকে ডানে যত যাবে রশ্মি তত **ভয়ংকর** হবে $\implies f\uparrow, E\uparrow, \lambda\downarrow$। **$c = \frac{E_0}{B_0}$ ট্রিক:** নামেই উত্তর—**তড়িৎচৌম্বক** $\to$ তড়িৎ ($E_0$) আগে তাই উপরে, চৌম্বক ($B_0$) পরে তাই নিচে। **কেন তড়িৎচৌম্বকীয় নয়:** $\alpha, \beta,$ ক্যাথোড রশ্মি = চার্জযুক্ত কণা (কিন্তু তড়িৎচৌম্বক তরঙ্গ আধানহীন); শব্দ/আল্ট্রাসাউন্ড = যান্ত্রিক তরঙ্গ (মাধ্যম লাগে)।
@@ -779,6 +779,7 @@
 #### কখন বসাবে ও টিপস (`whenAndUnits`)
 - **বর্ণালি ক্রম ("Rich Men In Vegas Use X-ray Gadgets"):** Radio $\to$ Micro $\to$ Infrared (অবলোহিত) $\to$ Visible (দৃশ্যমান) $\to$ UV (অতিবেগুনি) $\to$ X-ray $\to$ Gamma। বাম থেকে ডানে যত যাবে রশ্মি তত **ভয়ংকর** হবে $\implies$ কম্পাঙ্ক ($f$) ও শক্তি ($E$) বাড়বে, আর তরঙ্গদৈর্ঘ্য ($\lambda$) কমবে।
 - **কেন তড়িৎচৌম্বকীয় নয়:** $\alpha, \beta,$ ক্যাথোড রশ্মি = চার্জযুক্ত কণা (কিন্তু তড়িৎচৌম্বক তরঙ্গ আধানহীন); শব্দ/আল্ট্রাসাউন্ড = যান্ত্রিক তরঙ্গ (মাধ্যম লাগে)।
+- **বেতার তরঙ্গ (Radio wave) ফাঁদ:** বেতার তরঙ্গ শব্দ নয়, এটি তড়িৎচৌম্বকীয় তরঙ্গ—তাই শূন্য মাধ্যমে বেতার, দৃশ্যমান আলো, এক্স-রেসহ **সব EM তরঙ্গের বেগ সমান ($3 \times 10^8\,\text{m s}^{-1}$)**। কেবল শব্দ/আল্ট্রাসাউন্ড শূন্য মাধ্যমে চলতে পারে না।
 - **$c = \frac{E_0}{B_0}$ ট্রিক:** নামেই উত্তর—**তড়িৎচৌম্বক** $\to$ তড়িৎ ($E_0$) আগে তাই উপরে, চৌম্বক ($B_0$) পরে তাই নিচে।
 - **"কোনটির কম্পাঙ্ক/শক্তি সর্বোচ্চ?"** চাইলে **গামা ($\gamma$) রশ্মি**, **"কোনটির তরঙ্গদৈর্ঘ্য সর্বোচ্চ?"** চাইলে **রেডিও/বেতার তরঙ্গ** দাগবে। দৃশ্যমান আলোর পাল্লা: প্রায় $380\,\text{nm}$ (বেগুনি) থেকে $780\,\text{nm}$ (লাল)।
 
@@ -827,21 +828,22 @@
 #### Formula Boxes (`formulas`)
 1. **[26-1] বিশুদ্ধ (Intrinsic) অর্ধপরিবাহী (গ্রুপ ১৪)**
    - **Formula:** $\begin{gathered} \text{খাঁটি } \text{Si}, \; \text{Ge} \\[4pt] n_e = n_h \;(\text{ইলেকট্রন = হোল}) \end{gathered}$
-   - **Sub-note:** খাঁটি $\text{Si}$ বা $\text{Ge}$ হলো Intrinsic (অপদ্রব্যহীন)
+   - **Sub-note:** খাঁটি $\text{Si}$ বা $\text{Ge}$ হলো Intrinsic (অপদ্রব্যহীন, ৪-যোজী)
 2. **[26-2] বহির্জাত (Extrinsic): p-type বনাম n-type নেমোনিক**
-   - **Formula:** $\begin{gathered} \text{p-type (৩-যোজী):} \\[2pt] \text{ব-আ-গ্যা-ই (B, Al, Ga, In)} \\[4pt] \text{n-type (৫-যোজী):} \\[2pt] \text{না-পা-আস-সাব-বি} \\[2pt] (\text{N, P, As, Sb, Bi}) \end{gathered}$
-   - **Sub-note:** p-type তৈরিতে বোরন ($\text{B}$) [AGRI GST 19-20]; n-type-এ সংখ্যাগুরু ইলেকট্রন
+   - **Formula:** $\begin{gathered} \small\text{p-type (৩-যোজী): B, Al, Ga, In, Tl} \\[2pt] \small\text{“বড় আলু গাজর ইন থালা”} \\[5pt] \small\text{n-type (৫-যোজী): N, P, As, Sb, Bi} \\[2pt] \small\text{“নিউজিল্যান্ড পাকিস্তান অস্ট্রেলিয়া} \\[1pt] \small\text{সব বিদায়”} \end{gathered}$
+   - **Sub-note:** খাঁটি $\text{Si/Ge}$ হলো ৪-যোজী; **p-type** (Positive/ঘাটতি) = ১ কম (**৩-যোজী**, যেমন $\text{B}$ [AGRI GST 19-20]), আর **n-type** (Negative/বাড়তি) = ১ বেশি (**৫-যোজী**)।
 3. **[26-3] জবির সুপার ফাঁদ: SiAs বনাম একক As!**
    - **Formula:** $\begin{gathered} \text{SiAs} \Rightarrow \text{Extrinsic (ডোপিত)} \\[4pt] \text{একক As} \Rightarrow \text{শুধু ডোপ্যান্ট!} \end{gathered}$
    - **Sub-note:** JnU 24-25 S3-এ উত্তর **SiAs**, কিন্তু 15-16-এ উত্তর **"কোনোটিই নয়"**!
 
 #### ১০-সেকেন্ড শর্টকাট ও মনে রাখার কৌশল (`speedShortcut`)
-> **P-type (৩-যোজী)** = ব-আ-গ্যা-ই ($\text{B, Al, Ga, In}$); **N-type (৫-যোজী)** = না-পা-আস-সাব-বি ($\text{N, P, As, Sb, Bi}$); $\text{SiAs}$ = Extrinsic, একক $\text{As}$ = নয়!
+> খাঁটি $\text{Si/Ge}$ হলো ৪-যোজী; **p-type (৩-যোজী, ১ কম):** **"বড় আলু গাজর ইন থালা"** ($\text{B, Al, Ga, In, Tl}$); **n-type (৫-যোজী, ১ বেশি):** **"নিউজিল্যান্ড পাকিস্তান অস্ট্রেলিয়া সব বিদায়"** ($\text{N, P, As, Sb, Bi}$); $\text{SiAs}$ = Extrinsic, একক $\text{As}$ = নয়!
 
 #### কখন বসাবে ও টিপস (`whenAndUnits`)
 - অপশনে **বহির্জাত (Extrinsic)** অর্ধপরিবাহী চাইলে এমন একটি ডোপিত সংমিশ্রণ খুঁজবে যেখানে $\text{Si}$ বা $\text{Ge}$-এর সাথে ত্রিযোজী বা পঞ্চযোজী মৌল যুক্ত আছে (যেমন $\text{SiAs}$, $\text{GeB}$, $\text{SiP}$)।
 - যদি অপশনে কেবল একক মৌল ($\text{Si}$, $\text{Ge}$, $\text{As}$) ও **"কোনোটিই নয়"** থাকে, তবে $\text{As}$ কখনোই Extrinsic semiconductor নয়—সঠিক উত্তর হবে **"কোনোটিই নয়"**!
-- p-type (গ্রহীতা/হোল) = **"ব-আ-গ্যা-ই"** ($\text{B, Al, Ga, In}$); n-type (দাতা/ইলেকট্রন) = **"না-পা-আস-সাব-বি"** ($\text{N, P, As, Sb, Bi}$)।
+- **১-সেকেন্ড লজিক:** খাঁটি $\text{Si/Ge}$ হলো ৪-যোজী; **p-type** (Positive/ঘাটতি) = ১ কম (**৩-যোজী**), আর **n-type** (Negative/বাড়তি) = ১ বেশি (**৫-যোজী**)।
+- **ক্লাসিক নেমোনিক:** p-type (৩-যোজী/গ্রহীতা/হোল) = **"বড় আলু গাজর ইন থালা"** ($\text{B, Al, Ga, In, Tl}$); n-type (৫-যোজী/দাতা/ইলেকট্রন) = **"নিউজিল্যান্ড পাকিস্তান অস্ট্রেলিয়া সব বিদায়"** ($\text{N, P, As, Sb, Bi}$)।
 
 #### JnU/Agri ফাঁদ (`jnuTrap`)
 - একক ডোপ্যান্ট মৌল **$\text{As}$**-কে সরাসরি Extrinsic semiconductor ভেবে দাগানো জবির অন্যতম বিখ্যাত ফাঁদ! **$\text{SiAs}$** থাকলে উত্তর $\text{SiAs}$, কিন্তু শুধু $\text{Si, As, Ge}$ থাকলে উত্তর হবে **"কোনোটিই নয়"**! এছাড়া n-type ও p-type উভয়ই সামগ্রিকভাবে **তড়িৎ নিরপেক্ষ**।
