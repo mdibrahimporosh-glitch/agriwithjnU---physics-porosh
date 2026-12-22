@@ -62,23 +62,32 @@ export const PracticeModal: React.FC<PracticeModalProps> = ({
   const isComplete = queueState.phase === 'complete';
   const isRetryRound = queueState.phase === 'retry';
 
-  const [elapsedSeconds, setElapsedSeconds] = useState<number>(0);
-  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
-  const [elapsedAtAnswer, setElapsedAtAnswer] = useState<number>(0);
-  const [hasUsedUndo, setHasUsedUndo] = useState<boolean>(false);
+  const resetKey = `${queueState.typeId}-${queueState.roundNumber}-${queueState.cursor}-${question?.signature ?? 'done'}`;
+
+  const [answerState, setAnswerState] = useState<{
+    key: string;
+    selectedIndex: number;
+    elapsedAtAnswer: number;
+  } | null>(null);
+  const [timerState, setTimerState] = useState<{ key: string; elapsed: number }>({
+    key: resetKey,
+    elapsed: 0,
+  });
+  const [undoUsedKey, setUndoUsedKey] = useState<string | null>(null);
   const startTimeRef = useRef<number>(Date.now());
   const overtimeAlertedRef = useRef<boolean>(false);
 
-  const resetKey = `${queueState.typeId}-${queueState.roundNumber}-${queueState.cursor}-${question?.signature ?? 'done'}`;
+  // Synchronously derive state scoped to resetKey so Next Question / Enter / Retry never flashes the previous selection for even 1 paint frame
+  const selectedIndex = answerState?.key === resetKey ? answerState.selectedIndex : null;
+  const elapsedAtAnswer = answerState?.key === resetKey ? answerState.elapsedAtAnswer : 0;
+  const elapsedSeconds = timerState.key === resetKey ? timerState.elapsed : 0;
+  const hasUsedUndo = undoUsedKey === resetKey;
 
-  // Reset timer, selection & undo guard whenever a new question (including a retry question with the same signature!) arrives
+  // Reset clock anchor & timerState whenever a new question arrives
   useEffect(() => {
     startTimeRef.current = Date.now();
-    setElapsedSeconds(0);
-    setSelectedIndex(null);
-    setElapsedAtAnswer(0);
-    setHasUsedUndo(false);
     overtimeAlertedRef.current = false;
+    setTimerState({ key: resetKey, elapsed: 0 });
   }, [resetKey]);
 
   // Drift-free 0.5s tick: 0..37.5s normal countdown, >37.5s extra time (NEVER auto-reveals or locks!)
@@ -91,7 +100,11 @@ export const PracticeModal: React.FC<PracticeModalProps> = ({
         overtimeAlertedRef.current = true;
         soundEngine.playOvertimeAlert();
       }
-      setElapsedSeconds((prev) => (prev === snappedElapsed ? prev : snappedElapsed));
+      setTimerState((prev) =>
+        prev.key === resetKey && prev.elapsed === snappedElapsed
+          ? prev
+          : { key: resetKey, elapsed: snappedElapsed }
+      );
     }, 250);
     return () => window.clearInterval(timer);
   }, [isComplete, question, selectedIndex, resetKey]);
@@ -141,9 +154,8 @@ export const PracticeModal: React.FC<PracticeModalProps> = ({
   const handleSelect = (idx: number) => {
     if (isComplete || !question || selectedIndex !== null) return;
     const exactElapsed = Math.max(0.5, snapHalfSecond((Date.now() - startTimeRef.current) / 1000));
-    setElapsedSeconds(exactElapsed);
-    setElapsedAtAnswer(exactElapsed);
-    setSelectedIndex(idx);
+    setTimerState({ key: resetKey, elapsed: exactElapsed });
+    setAnswerState({ key: resetKey, selectedIndex: idx, elapsedAtAnswer: exactElapsed });
     const isCorrect = idx === question.correctIndex;
     if (isCorrect) {
       soundEngine.playCorrect();
@@ -159,9 +171,9 @@ export const PracticeModal: React.FC<PracticeModalProps> = ({
     // Resume countdown from the exact paused elapsed time
     startTimeRef.current = Date.now() - elapsedAtAnswer * 1000;
     overtimeAlertedRef.current = elapsedAtAnswer > QUIZ_TIME_LIMIT;
-    setElapsedSeconds(elapsedAtAnswer);
-    setSelectedIndex(null);
-    setHasUsedUndo(true);
+    setTimerState({ key: resetKey, elapsed: elapsedAtAnswer });
+    setAnswerState(null);
+    setUndoUsedKey(resetKey);
     onUndoAnswer();
   };
 

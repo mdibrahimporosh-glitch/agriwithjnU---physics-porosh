@@ -209,7 +209,7 @@ export const MockTestModal: React.FC<MockTestModalProps> = ({
                         : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
                     }`}
                   >
-                    সব ৬ অধ্যায় (ব্যালেন্সড)
+                    সব {toBnDigits(CHAPTERS.length)} অধ্যায় (ব্যালেন্সড)
                   </button>
                   <button
                     type="button"

@@ -61,6 +61,56 @@ export const CHAPTERS: ChapterMeta[] = [
     shortDesc:
       'বিশুদ্ধ-বহির্জাত ডোপিং (SiAs ফাঁদ), তাপমাত্রায় রোধ, বাইনারি-হেক্সাডেসিমেল, CE ট্রানজিস্টর, ডায়োড ও গতীয় রোধ-ক্ষমতা ম্যাথ।',
   },
+  {
+    id: 'vector',
+    nameBn: 'ভেক্টর',
+    nameEn: 'Vector',
+    paperInfo: '১ম পত্র, অধ্যায় ২',
+    examHighlight: 'জবি (২৫-২৬, ২৪-২৫) + কৃষি কমন টপিক',
+    typeCount: 5,
+    shortDesc:
+      'ডট-ক্রস গুণন ও একক ভেক্টর, লব্ধি-কোণ শর্টকাট, নদী-নৌকা ও বৃষ্টি-ছাতা, লম্ব অভিক্ষেপ-ক্ষেত্রফল এবং গ্রেডিয়েন্ট-ডাইভারজেন্স-কার্ল।',
+  },
+  {
+    id: 'newtonian_mechanics',
+    nameBn: 'নিউটনীয় বলবিদ্যা',
+    nameEn: 'Newtonian Mechanics',
+    paperInfo: '১ম পত্র, অধ্যায় ৪',
+    examHighlight: 'জবি (২৫-২৬, ২৪-২৫) + কৃষি (২৪-২৫, ২১-২২)',
+    typeCount: 6,
+    shortDesc:
+      '৩ডি ভেক্টর বল থেকে ত্বরণ, কৌণিক বেগ ও ঘড়ির কাঁটা ৭২০:৬০:১, কেন্দ্রমুখী বল ও ব্যাংকিং, জড়তার ভ্রামক, টর্ক-L ও ভরবেগ সংরক্ষণ।',
+  },
+  {
+    id: 'work_energy_power',
+    nameBn: 'কাজ, শক্তি ও ক্ষমতা',
+    nameEn: 'Work, Energy & Power',
+    paperInfo: '১ম পত্র, অধ্যায় ৫',
+    examHighlight: 'জবি (২৫-২৬, ২৪-২৫) + কৃষি (২৪-২৫, ২১-২২)',
+    typeCount: 5,
+    shortDesc:
+      'পাম্প-মোটর ক্ষমতা ও কর্মদক্ষতা, পড়ন্ত বস্তুর Ek=nEp শর্টকাট, কাজের অভিকর্ষীয় একক ও স্প্রিং, Ek-p শতকরা হ্যাক ও বুলেট-তক্তা।',
+  },
+  {
+    id: 'thermodynamics',
+    nameBn: 'তাপগতিবিদ্যা',
+    nameEn: 'Thermodynamics',
+    paperInfo: '২য় পত্র, অধ্যায় ১',
+    examHighlight: 'জবি (২৫-২৬) + কৃষি (২৪-২৫, ২১-২২)',
+    typeCount: 5,
+    shortDesc:
+      'তাপমাত্রা স্কেল ও ΔF=1.8ΔC, ১ম সূত্র-রুদ্ধতাপীয়-γ মান, কার্নো ইঞ্জিনের দক্ষতা, এনট্রপি ও রেফ্রিজারেটর COP।',
+  },
+  {
+    id: 'current_electricity',
+    nameBn: 'চল তড়িৎ',
+    nameEn: 'Current Electricity',
+    paperInfo: '২য় পত্র, অধ্যায় ৩',
+    examHighlight: 'জবি (২৫-২৬) + কৃষি (২৪-২৫, ২১-২২)',
+    typeCount: 6,
+    shortDesc:
+      'রোধ ও ব্যাস-দৈর্ঘ্য অনুপাত, কোষের অভ্যন্তরীণ রোধ r, কার্বন রোধক কালার কোড, বিদ্যুৎ বিল kWh ও বাল্ব, শান্ট-মিটার ব্রিজ এবং কির্শফ।',
+  },
 ];
 
 export const TIER_LABELS: Record<PriorityTier, string> = {

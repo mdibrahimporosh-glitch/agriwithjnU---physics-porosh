@@ -15,7 +15,7 @@ export const MOCK_NEGATIVE_MARK = 0.25;
 
 /**
  * ১৫টি ইউনিক ও ব্যালেন্সড মক টেস্ট প্রশ্ন তৈরি করে।
- * scope === 'all' হলে ৬টি অধ্যায় থেকে প্রতি অধ্যায় ২–৩টি করে মোট ১৫টি (৬×২ + ৩ = ১৫) প্রশ্ন নেয়।
+ * scope === 'all' হলে সবগুলো অধ্যায় জুড়ে সমানভাবে বণ্টন করে (যেমন ১১ অধ্যায়ে ৭টি থেকে ১টি + ৪টি থেকে ২টি = ১৫টি) প্রশ্ন নেয়।
  * নির্দিষ্ট chapterId দিলে ওই অধ্যায়ের সব টাইপ জুড়ে রাউন্ড-রবিন করে ১৫টি ইউনিক প্রশ্ন নেয়।
  */
 export function buildMockTest(
@@ -28,15 +28,25 @@ export function buildMockTest(
 
   if (scope === 'all') {
     const chapterIds = CHAPTERS.map((c) => c.id);
-    const shuffledForBonus = shuffle(chapterIds, rng);
-    const bonusSet = new Set(shuffledForBonus.slice(0, MOCK_QUESTION_COUNT - chapterIds.length * 2));
+    if (MOCK_QUESTION_COUNT >= chapterIds.length) {
+      const basePerChapter = Math.floor(MOCK_QUESTION_COUNT / chapterIds.length);
+      const remainder = MOCK_QUESTION_COUNT % chapterIds.length;
+      const shuffledForBonus = shuffle(chapterIds, rng);
+      const bonusSet = new Set(shuffledForBonus.slice(0, remainder));
 
-    for (const chId of chapterIds) {
-      const types = shuffle(TYPES_BY_CHAPTER[chId], rng);
-      const target = bonusSet.has(chId) ? 3 : 2;
-      for (let i = 0; i < target; i++) {
-        const pickedType = types[i % types.length];
-        chosenTypes.push({ chapterId: chId, typeId: pickedType.id });
+      for (const chId of chapterIds) {
+        const types = shuffle(TYPES_BY_CHAPTER[chId], rng);
+        const target = bonusSet.has(chId) ? basePerChapter + 1 : basePerChapter;
+        for (let i = 0; i < target; i++) {
+          const pickedType = types[i % types.length];
+          chosenTypes.push({ chapterId: chId, typeId: pickedType.id });
+        }
+      }
+    } else {
+      const pickedChapters = shuffle(chapterIds, rng).slice(0, MOCK_QUESTION_COUNT);
+      for (const chId of pickedChapters) {
+        const types = shuffle(TYPES_BY_CHAPTER[chId], rng);
+        chosenTypes.push({ chapterId: chId, typeId: types[0].id });
       }
     }
   } else {

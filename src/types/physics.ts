@@ -4,7 +4,12 @@ export type ChapterId =
   | 'ideal_gas'
   | 'matter_properties'
   | 'physical_optics'
-  | 'semiconductor';
+  | 'semiconductor'
+  | 'vector'
+  | 'newtonian_mechanics'
+  | 'work_energy_power'
+  | 'thermodynamics'
+  | 'current_electricity';
 
 export type PriorityTier = 'high' | 'medium' | 'low';
 

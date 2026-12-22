@@ -5,9 +5,14 @@ import { GEN_CH3_IDEAL_GAS } from './generators/gen_ch3_ideal_gas';
 import { GEN_CH4_MATTER } from './generators/gen_ch4_matter';
 import { GEN_CH5_OPTICS } from './generators/gen_ch5_optics';
 import { GEN_CH6_SEMICONDUCTOR } from './generators/gen_ch6_semiconductor';
+import { GEN_CH7_VECTOR } from './generators/gen_ch7_vector';
+import { GEN_CH8_NEWTONIAN } from './generators/gen_ch8_newtonian';
+import { GEN_CH9_WORK_ENERGY } from './generators/gen_ch9_work_energy';
+import { GEN_CH10_THERMODYNAMICS } from './generators/gen_ch10_thermodynamics';
+import { GEN_CH11_CURRENT } from './generators/gen_ch11_current';
 import { uniqueOpts, type Rng, type SubFormulaGenerator } from './quizCore';
 
-// প্লাগ-অ্যান্ড-প্লে জেনারেটর রেজিস্ট্রি: ভবিষ্যতে অধ্যায় ৭+ যোগ করতে শুধু এখানে এন্ট্রি যুক্ত করলেই হবে
+// প্লাগ-অ্যান্ড-প্লে জেনারেটর রেজিস্ট্রি: ভবিষ্যতে নতুন অধ্যায় যোগ করতে শুধু এখানে এন্ট্রি যুক্ত করলেই হবে
 export const CHAPTER_GENERATOR_REGISTRY: Record<
   ChapterId,
   Record<number, SubFormulaGenerator[]>
@@ -18,6 +23,11 @@ export const CHAPTER_GENERATOR_REGISTRY: Record<
   matter_properties: GEN_CH4_MATTER,
   physical_optics: GEN_CH5_OPTICS,
   semiconductor: GEN_CH6_SEMICONDUCTOR,
+  vector: GEN_CH7_VECTOR,
+  newtonian_mechanics: GEN_CH8_NEWTONIAN,
+  work_energy_power: GEN_CH9_WORK_ENERGY,
+  thermodynamics: GEN_CH10_THERMODYNAMICS,
+  current_electricity: GEN_CH11_CURRENT,
 };
 
 export const ALL_GENERATORS: Record<number, SubFormulaGenerator[]> = Object.assign(

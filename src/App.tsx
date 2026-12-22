@@ -213,7 +213,7 @@ export default function App() {
     []
   );
 
-  // Aggregate unique mastery stats across all 34 types
+  // Aggregate unique mastery stats across all master types
   const totalStats = useMemo(() => {
     let correct = 0;
     let total = 0;
@@ -705,7 +705,7 @@ export default function App() {
         <section className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-5 border-b border-slate-200/80 dark:border-slate-800">
           <div className="space-y-1.5 max-w-2xl">
             <p className="text-xs sm:text-[13px] font-medium text-slate-500 dark:text-slate-400">
-              জবি &lsquo;ক&rsquo; (৩৪ প্রশ্ন) + কৃষি গুচ্ছ (৩০ প্রশ্ন) · ৬ অধ্যায় · {toBnDigits(ALL_TYPES.length)}টি সেলফ-সাফিশিয়েন্ট মাস্টার টাইপ
+              জবি &lsquo;ক&rsquo; + কৃষি গুচ্ছ প্রশ্নব্যাংক এনালাইসিস · {toBnDigits(CHAPTERS.length)} অধ্যায় · {toBnDigits(ALL_TYPES.length)}টি সেলফ-সাফিশিয়েন্ট মাস্টার টাইপ
             </p>
             <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight leading-tight text-balance">
               জবি &lsquo;ক&rsquo; ও কৃষি গুচ্ছের {toBnDigits(ALL_TYPES.length)}টি মাস্টার টাইপ
@@ -788,12 +788,12 @@ export default function App() {
           </div>
         </section>
 
-        {/* 6 Chapter Tabs Bar */}
+        {/* 11 Chapter Tabs Bar */}
         <section aria-label="অধ্যায় নির্বাচন" className="space-y-3.5">
           <div
             role="tablist"
-            aria-label="পদার্থবিজ্ঞান ৬ অধ্যায়"
-            className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"
+            aria-label={`পদার্থবিজ্ঞান ${toBnDigits(CHAPTERS.length)} অধ্যায়`}
+            className="flex items-center gap-2 overflow-x-auto md:flex-wrap no-scrollbar pb-1"
           >
             {CHAPTERS.map((ch) => {
               const isActive = ch.id === activeChapter && !(searchQuery.trim() && searchAllChapters);
@@ -926,7 +926,7 @@ export default function App() {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="সূত্র বা টপিক খুঁজুন (যেমন: দোলক ঘড়ি, ৩১.৪, বোরন, SiAs)..."
+                placeholder="সূত্র বা টপিক খুঁজুন (যেমন: কালার কোড, কার্নো, ভেক্টর, দোলক ঘড়ি, বোরন)..."
                 className="w-full h-10 pl-10 pr-9 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-indigo-500 dark:focus:border-indigo-400 transition-colors"
               />
               {searchQuery && (
@@ -953,7 +953,7 @@ export default function App() {
               <BookOpen className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" aria-hidden="true" />
               {searchQuery.trim() && searchAllChapters ? (
                 <span className="font-semibold text-slate-900 dark:text-slate-100">
-                  সব ৬ অধ্যায়ে সার্চ ফলাফল ({toBnDigits(filteredTypes.length)}টি টাইপ)
+                  সব {toBnDigits(CHAPTERS.length)} অধ্যায়ে সার্চ ফলাফল ({toBnDigits(filteredTypes.length)}টি টাইপ)
                 </span>
               ) : (
                 <>
@@ -1030,7 +1030,7 @@ export default function App() {
                     onClick={() => setSearchAllChapters(true)}
                     className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold cursor-pointer"
                   >
-                    সব ৬ অধ্যায়ে দেখো ({toBnDigits(crossChapterMatchCount)})
+                    সব {toBnDigits(CHAPTERS.length)} অধ্যায়ে দেখো ({toBnDigits(crossChapterMatchCount)})
                   </button>
                 )}
                 <button
@@ -1055,7 +1055,7 @@ export default function App() {
       <footer className="mt-10 border-t border-slate-200/80 dark:border-slate-800 py-6">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col gap-3">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
-            <span>জবি &lsquo;ক&rsquo; + কৃষি গুচ্ছ পদার্থবিজ্ঞান · ৬ অধ্যায় · {toBnDigits(ALL_TYPES.length)} মাস্টার টাইপ</span>
+            <span>জবি &lsquo;ক&rsquo; + কৃষি গুচ্ছ পদার্থবিজ্ঞান · {toBnDigits(CHAPTERS.length)} অধ্যায় · {toBnDigits(ALL_TYPES.length)} মাস্টার টাইপ</span>
             <span>ক্যালকুলেটর ছাড়া ৩৭.৫ সেকেন্ডে সমাধান ও নেগেটিভ মার্কিং মক টেস্ট অনুশীলন</span>
           </div>
 

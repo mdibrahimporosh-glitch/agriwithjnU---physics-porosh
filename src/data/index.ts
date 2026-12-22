@@ -4,12 +4,17 @@ import { CH3_IDEAL_GAS } from './ch3_ideal_gas';
 import { CH4_MATTER_PROPERTIES } from './ch4_matter_properties';
 import { CH5_PHYSICAL_OPTICS } from './ch5_physical_optics';
 import { CH6_SEMICONDUCTOR } from './ch6_semiconductor';
+import { CH7_VECTOR } from './ch7_vector';
+import { CH8_NEWTONIAN_MECHANICS } from './ch8_newtonian_mechanics';
+import { CH9_WORK_ENERGY_POWER } from './ch9_work_energy_power';
+import { CH10_THERMODYNAMICS } from './ch10_thermodynamics';
+import { CH11_CURRENT_ELECTRICITY } from './ch11_current_electricity';
 import { CHAPTERS } from './chapters';
 import type { ChapterId, ChapterMeta, PhysicsTypeItem } from '../types/physics';
 
 export { CHAPTERS, EXAM_FOCUS_LABELS, TIER_LABELS, toBnDigits } from './chapters';
 
-// Plug-and-play chapter data registry: adding Ch 7+ only requires adding ONE entry here + chapters.ts + quizEngine.ts
+// Plug-and-play chapter data registry: adding Ch 12+ only requires adding ONE entry here + chapters.ts + quizEngine.ts
 export const CHAPTER_DATA_REGISTRY: Record<ChapterId, PhysicsTypeItem[]> = {
   magnetism: CH1_MAGNETISM,
   periodic_motion: CH2_PERIODIC_MOTION,
@@ -17,6 +22,11 @@ export const CHAPTER_DATA_REGISTRY: Record<ChapterId, PhysicsTypeItem[]> = {
   matter_properties: CH4_MATTER_PROPERTIES,
   physical_optics: CH5_PHYSICAL_OPTICS,
   semiconductor: CH6_SEMICONDUCTOR,
+  vector: CH7_VECTOR,
+  newtonian_mechanics: CH8_NEWTONIAN_MECHANICS,
+  work_energy_power: CH9_WORK_ENERGY_POWER,
+  thermodynamics: CH10_THERMODYNAMICS,
+  current_electricity: CH11_CURRENT_ELECTRICITY,
 };
 
 export const TYPES_BY_CHAPTER: Record<ChapterId, PhysicsTypeItem[]> = CHAPTER_DATA_REGISTRY;
