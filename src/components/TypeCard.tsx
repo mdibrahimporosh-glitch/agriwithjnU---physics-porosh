@@ -45,13 +45,6 @@ export const TypeCard: React.FC<TypeCardProps> = ({
   onStartPractice,
 }) => {
   const drawerId = `type-drawer-${item.id}`;
-  const formulaGridCols =
-    item.formulas.length === 1
-      ? 'grid-cols-1'
-      : item.formulas.length === 3
-        ? 'grid-cols-1 lg:grid-cols-3'
-        : 'grid-cols-1 md:grid-cols-2';
-
   const { masteredCount, percent, isComplete } = getTypeCompletionStats(mastery, uniqueTotal);
 
   return (
@@ -59,14 +52,14 @@ export const TypeCard: React.FC<TypeCardProps> = ({
       data-testid={`type-card-${item.id}`}
       data-exam-focus={item.examFocus}
       data-complete={isComplete ? 'true' : 'false'}
-      className={`bg-white dark:bg-[#111827] border rounded-2xl p-5 sm:p-6 transition-colors ${
+      className={`bg-white dark:bg-[#111827] border rounded-2xl p-4 sm:p-5 transition-colors ${
         isComplete
           ? 'border-emerald-300/90 dark:border-emerald-800/80'
           : 'border-slate-200/90 dark:border-slate-800'
       }`}
     >
-      {/* Top unboxed metadata row + exam focus badge + unique mastery indicator */}
-      <div className="flex flex-wrap sm:flex-nowrap items-start justify-between gap-2.5 text-xs sm:text-[13px] mb-2">
+      {/* Compact top metadata row + exam focus badge + unique mastery indicator */}
+      <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 text-xs sm:text-[13px] mb-1.5">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-slate-500 dark:text-slate-400 min-w-0">
           <span className="font-semibold text-indigo-700 dark:text-indigo-400 font-mono-num whitespace-nowrap">
             টাইপ #{toBnDigits(displayNumber)}
@@ -93,7 +86,7 @@ export const TypeCard: React.FC<TypeCardProps> = ({
 
         <div
           data-testid={`mastery-${item.id}`}
-          className="flex items-center gap-1.5 text-xs font-mono-num shrink-0 pt-0.5"
+          className="flex items-center gap-1.5 text-xs font-mono-num shrink-0"
         >
           {isComplete ? (
             <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 font-semibold whitespace-nowrap">
@@ -117,9 +110,9 @@ export const TypeCard: React.FC<TypeCardProps> = ({
         </div>
       </div>
 
-      {/* Slim 4px Unique Mastery Progress Bar */}
+      {/* Slim 3.5px–4px Unique Mastery Progress Bar */}
       <div
-        className="h-1 w-full rounded-full bg-slate-100 dark:bg-slate-800/90 overflow-hidden mb-3.5"
+        className="h-[3.5px] sm:h-1 w-full rounded-full bg-slate-100 dark:bg-slate-800/90 overflow-hidden mb-2.5"
         aria-hidden="true"
       >
         <div
@@ -135,33 +128,31 @@ export const TypeCard: React.FC<TypeCardProps> = ({
         />
       </div>
 
-      {/* Primary Type Title */}
-      <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-slate-50 leading-snug mb-4">
+      {/* Crisp, compact Primary Type Title */}
+      <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-50 leading-snug mb-3">
         <MathText text={item.title} />
       </h2>
 
-      {/* Numbered Separate Sub-Formula Mini-Cards Grid */}
-      <div className={`grid ${formulaGridCols} gap-3 mb-4`}>
+      {/* Full-Width Stacked Sub-Formula Cards (Zero Cutoff / Zero Desktop Scrollbars) */}
+      <div className="flex flex-col gap-3 mb-3.5">
         {item.formulas.map((formula, idx) => (
           <div
             key={formula.id}
-            className="min-w-0 flex flex-col justify-between rounded-xl bg-slate-50/90 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 px-4 py-3.5"
+            className="min-w-0 rounded-xl bg-slate-50/90 dark:bg-slate-900/75 border border-slate-200/80 dark:border-slate-800 px-4 sm:px-5 py-3.5"
           >
-            <div className="flex items-start gap-2.5 mb-2">
-              <span className="inline-flex items-center justify-center w-6 h-6 rounded-md bg-indigo-50 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300 text-xs font-bold shrink-0 mt-0.5 font-mono-num">
+            <div className="flex items-center gap-2.5 mb-2">
+              <span className="inline-flex items-center justify-center w-6 h-6 rounded-md bg-indigo-50 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300 text-xs font-bold shrink-0 font-mono-num">
                 {toBnDigits(idx + 1)}
               </span>
-              <span className="text-xs sm:text-[13px] font-semibold text-slate-700 dark:text-slate-200 leading-snug">
+              <span className="text-xs sm:text-[13.5px] font-semibold text-slate-600 dark:text-slate-300 leading-snug">
                 <MathText text={formula.label} />
               </span>
             </div>
 
-            <div className="my-1 px-1">
-              <MathBlock latex={formula.latex} />
-            </div>
+            <MathBlock latex={formula.latex} />
 
             {formula.note && (
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed">
+              <p className="mt-2.5 pt-2.5 border-t border-slate-200/70 dark:border-slate-800/80 text-[13.5px] sm:text-sm font-medium text-slate-700 dark:text-slate-300 leading-relaxed">
                 <MathText text={formula.note} />
               </p>
             )}
@@ -169,16 +160,16 @@ export const TypeCard: React.FC<TypeCardProps> = ({
         ))}
       </div>
 
-      {/* 10-Second Calculator-Free Speed Shortcut Box */}
+      {/* High-Impact 10-Second Speed Shortcut Callout Bar */}
       <div
         data-testid={`speed-shortcut-${item.id}`}
-        className="flex items-start gap-2.5 rounded-xl bg-amber-50/80 dark:bg-amber-950/25 border border-amber-200/80 dark:border-amber-800/50 px-3.5 py-2.5 mb-5"
+        className="flex flex-col sm:flex-row sm:items-start gap-2.5 sm:gap-3 rounded-xl border border-amber-200/90 dark:border-amber-800/60 border-l-4 border-l-amber-500 dark:border-l-amber-400 bg-amber-50/90 dark:bg-amber-950/30 px-4 py-3.5 mb-4"
       >
-        <Zap className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" aria-hidden="true" />
-        <div className="text-xs sm:text-[13.5px] leading-relaxed text-amber-950 dark:text-amber-100/90 min-w-0">
-          <span className="font-bold text-amber-800 dark:text-amber-300 mr-1.5">
-            ১০-সেকেন্ড ক্যালকুলেটর-ছাড়া শর্টকাট:
-          </span>
+        <span className="inline-flex items-center gap-1.5 self-start px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-900/50 border border-amber-300/70 dark:border-amber-700/60 text-amber-900 dark:text-amber-300 text-xs font-bold shrink-0 whitespace-nowrap">
+          <span aria-hidden="true">⚡</span>
+          <span>১০-সেকেন্ড শর্টকাট</span>
+        </span>
+        <div className="min-w-0 text-sm sm:text-[15.5px] font-semibold text-slate-900 dark:text-amber-50 leading-relaxed [&_.katex]:text-[1.05em]">
           <MathText text={item.speedShortcut} />
         </div>
       </div>

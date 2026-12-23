@@ -111,7 +111,7 @@ export const MathBlock: React.FC<MathBlockProps> = React.memo(({ latex, classNam
   const html = useMemo(() => renderLatexSafe(latex, true), [latex]);
   return (
     <div
-      className={`overflow-x-auto py-1 text-slate-900 dark:text-slate-100 ${className ?? ''}`}
+      className={`w-full overflow-x-auto no-scrollbar text-center text-[1.08rem] sm:text-[1.18rem] py-2 text-slate-900 dark:text-slate-100 [&_.katex-display]:my-0 [&_.katex-display]:overflow-x-visible ${className ?? ''}`}
       dangerouslySetInnerHTML={{ __html: html }}
     />
   );
