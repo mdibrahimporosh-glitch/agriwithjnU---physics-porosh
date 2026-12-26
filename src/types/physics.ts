@@ -9,7 +9,12 @@ export type ChapterId =
   | 'newtonian_mechanics'
   | 'work_energy_power'
   | 'thermodynamics'
-  | 'current_electricity';
+  | 'current_electricity'
+  | 'gravitation'
+  | 'geometric_optics'
+  | 'static_electricity'
+  | 'nuclear_physics'
+  | 'modern_physics';
 
 export type PriorityTier = 'high' | 'medium' | 'low';
 

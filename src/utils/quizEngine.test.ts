@@ -53,11 +53,11 @@ function makeSeededRng(seed: number): () => number {
   };
 }
 
-test('Dual-exam dataset contains 11 chapters (61 master types: [5,6,6,6,5,6,5,6,5,5,6]) and preserved storage keys', () => {
+test('Dataset contains 16 chapters (88 master types: [5,6,6,6,5,6,5,6,5,5,6,5,6,5,6,5]) and preserved storage keys', () => {
   assert.equal(MASTERY_KEY, 'jnu_physics_part2_v1');
   assert.equal(MISTAKES_KEY, 'jnu_physics_part2_v1_mistakes');
-  assert.equal(CHAPTERS.length, 11);
-  assert.equal(ALL_TYPES.length, 61);
+  assert.equal(CHAPTERS.length, 16);
+  assert.equal(ALL_TYPES.length, 88);
 
   const chapterIds = CHAPTERS.map((c) => c.id);
   assert.deepEqual(chapterIds, [
@@ -72,15 +72,20 @@ test('Dual-exam dataset contains 11 chapters (61 master types: [5,6,6,6,5,6,5,6,
     'work_energy_power',
     'thermodynamics',
     'current_electricity',
+    'gravitation',
+    'geometric_optics',
+    'static_electricity',
+    'nuclear_physics',
+    'modern_physics',
   ]);
 
   const counts = CHAPTERS.map((ch) => TYPES_BY_CHAPTER[ch.id].length);
-  assert.deepEqual(counts, [5, 6, 6, 6, 5, 6, 5, 6, 5, 5, 6]);
+  assert.deepEqual(counts, [5, 6, 6, 6, 5, 6, 5, 6, 5, 5, 6, 5, 6, 5, 6, 5]);
 
   const ids = ALL_TYPES.map((t) => t.id).sort((a, b) => a - b);
   assert.deepEqual(
     ids,
-    Array.from({ length: 61 }, (_, i) => i + 1)
+    Array.from({ length: 88 }, (_, i) => i + 1)
   );
 
   for (const item of ALL_TYPES) {
@@ -165,7 +170,32 @@ test('Batch-2 fidelity: authentic JnU A & AGRI GST questions exist across Chapte
   }
 });
 
-test('every one of the 61 master types has >= 10 unique MCQs (>= 610 total) with 4 unique options and 6-Q anti-repeat', () => {
+test('Batch-3 fidelity: authentic JU A, JnU A & AGRI GST questions exist across Chapters 12-16 (#62-#88)', () => {
+  const mustHavePrompts: Array<[number, string, string]> = [
+    [62, 'JU A 25-26', '62-f1-h-g64-44800km-ju25'],
+    [62, 'AGRI GST 25-26', '62-f1-h-25pct-6400km-agri25'],
+    [64, 'AGRI GST 25-26', '64-f1-height-R-7R-ratio-1-8-agri25'],
+    [67, 'JU A 25-26', '67-f1-power-minus4D-concave-ju25'],
+    [68, 'AGRI GST 25-26', '68-f1-plus4D-half-image-0p75m-agri25'],
+    [73, 'JU A 25-26', '73-f1-coulomb-400N-2r-100N-ju25'],
+    [75, 'JnU A 25-26', '75-f2-high-freq-capacitor-short-jnu25'],
+    [77, 'JnU A 25-26', '77-f1-flux-4e-3C-4p5e8-jnu25'],
+    [78, 'JU A 24-25', '78-f1-half-life-6p93e9-mean-1e10-ju24'],
+    [80, 'AGRI GST 25-26', '80-f1-1amu-in-gram-1p66e-24-agri25'],
+    [82, 'JnU A 24-25', '82-f1-1-curie-3p7e10-Bq-jnu24'],
+    [84, 'JU A 25-26', '84-f1-length-10m-0p8c-6m-ju25'],
+    [87, 'JU A 25-26', '87-f1-compton-ratio-neutron-electron-x-by-y-ju25'],
+  ];
+
+  for (const [typeId, tag, sig] of mustHavePrompts) {
+    const deck = getUniqueDeckForType(typeId);
+    const match = deck.find((q) => q.signature === sig);
+    assert.ok(match, `Type #${typeId} missing authentic question ${sig}`);
+    assert.ok(match.prompt.includes(tag), `Type #${typeId} (${sig}) prompt missing exam tag ${tag}`);
+  }
+});
+
+test('every one of the 88 master types has >= 10 unique MCQs (>= 880 total) with 4 unique options and 6-Q anti-repeat', () => {
   assert.equal(MAX_RECENT_Q, 6);
   const rng = makeSeededRng(2026);
   let totalUniqueCount = 0;
@@ -201,7 +231,7 @@ test('every one of the 61 master types has >= 10 unique MCQs (>= 610 total) with
     }
   }
 
-  assert.ok(totalUniqueCount >= 610, `Expected >= 610 unique MCQs, got ${totalUniqueCount}`);
+  assert.ok(totalUniqueCount >= 880, `Expected >= 880 unique MCQs, got ${totalUniqueCount}`);
 });
 
 test('Mistake Notebook pure storage helpers upsert, deduplicate, cap at MAX_MISTAKES, and remove by signature', () => {
@@ -235,7 +265,7 @@ test('Mistake Notebook pure storage helpers upsert, deduplicate, cap at MAX_MIST
   assert.ok(!removed.some((m) => m.signature === existing.signature));
 });
 
-test('Mock Test builds 15 balanced unique MCQs across all 11 chapters and computes +1 / -0.25 / 0 net score accurately', () => {
+test('Mock Test builds 15 balanced unique MCQs across 15 distinct chapters and computes +1 / -0.25 / 0 net score accurately', () => {
   const rng = makeSeededRng(2025);
   const mockQs = buildMockTest('all', rng);
   assert.equal(mockQs.length, MOCK_QUESTION_COUNT);
@@ -244,14 +274,14 @@ test('Mock Test builds 15 balanced unique MCQs across all 11 chapters and comput
   const sigs = new Set(mockQs.map((q) => q.question.signature));
   assert.equal(sigs.size, MOCK_QUESTION_COUNT);
 
-  // Balanced across all 11 chapters (1 or 2 questions per chapter: 7×1 + 4×2 = 15)
+  // Balanced across 15 of the 16 chapters (1 question per selected chapter)
   const perChapter = new Map<string, number>();
   for (const q of mockQs) {
     perChapter.set(q.chapterId, (perChapter.get(q.chapterId) ?? 0) + 1);
   }
-  assert.equal(perChapter.size, 11);
+  assert.equal(perChapter.size, 15);
   for (const count of perChapter.values()) {
-    assert.ok(count === 1 || count === 2, `Expected 1 or 2 Qs per chapter, got ${count}`);
+    assert.equal(count, 1, `Expected 1 Q per picked chapter, got ${count}`);
   }
 
   // Answer 10 right, 3 wrong, 2 skipped => netScore = 10 - 0.75 = 9.25
@@ -268,7 +298,7 @@ test('Mock Test builds 15 balanced unique MCQs across all 11 chapters and comput
   assert.equal(ev.skippedCount, 2);
   assert.equal(ev.negativePenalty, 0.75);
   assert.equal(ev.netScore, 9.25);
-  assert.equal(ev.chapterSummaries.length, 11);
+  assert.equal(ev.chapterSummaries.length, 15);
   assert.ok(ev.weakTypeIds.length >= 1);
   assert.equal(formatMockClockBengali(660), '১১:০০');
   assert.equal(formatScoreBengali(9.25), '৯.২৫');
@@ -368,7 +398,7 @@ test('getUniqueDeckForType returns deterministic, deduplicated, interleaved fini
     grandTotal += deckA.length;
   }
   assert.equal(getTotalUniqueQuestionCount(ALL_TYPES.map((t) => t.id)), grandTotal);
-  assert.ok(grandTotal >= 610, `Expected >= 610 unique questions across 61 types, got ${grandTotal}`);
+  assert.ok(grandTotal >= 880, `Expected >= 880 unique questions across 88 types, got ${grandTotal}`);
 });
 
 test('Finite Mastery Queue runs unique pass -> shuffled mistake retry rounds -> 100% complete', () => {

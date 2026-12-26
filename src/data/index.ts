@@ -9,6 +9,11 @@ import { CH8_NEWTONIAN_MECHANICS } from './ch8_newtonian_mechanics';
 import { CH9_WORK_ENERGY_POWER } from './ch9_work_energy_power';
 import { CH10_THERMODYNAMICS } from './ch10_thermodynamics';
 import { CH11_CURRENT_ELECTRICITY } from './ch11_current_electricity';
+import { CH12_GRAVITATION } from './ch12_gravitation';
+import { CH13_GEOMETRIC_OPTICS } from './ch13_geometric_optics';
+import { CH14_STATIC_ELECTRICITY } from './ch14_static_electricity';
+import { CH15_NUCLEAR_PHYSICS } from './ch15_nuclear_physics';
+import { CH16_MODERN_PHYSICS } from './ch16_modern_physics';
 import { CHAPTERS } from './chapters';
 import type { ChapterId, ChapterMeta, PhysicsTypeItem } from '../types/physics';
 
@@ -27,6 +32,11 @@ export const CHAPTER_DATA_REGISTRY: Record<ChapterId, PhysicsTypeItem[]> = {
   work_energy_power: CH9_WORK_ENERGY_POWER,
   thermodynamics: CH10_THERMODYNAMICS,
   current_electricity: CH11_CURRENT_ELECTRICITY,
+  gravitation: CH12_GRAVITATION,
+  geometric_optics: CH13_GEOMETRIC_OPTICS,
+  static_electricity: CH14_STATIC_ELECTRICITY,
+  nuclear_physics: CH15_NUCLEAR_PHYSICS,
+  modern_physics: CH16_MODERN_PHYSICS,
 };
 
 export const TYPES_BY_CHAPTER: Record<ChapterId, PhysicsTypeItem[]> = CHAPTER_DATA_REGISTRY;

@@ -111,6 +111,56 @@ export const CHAPTERS: ChapterMeta[] = [
     shortDesc:
       'রোধ ও ব্যাস-দৈর্ঘ্য অনুপাত, কোষের অভ্যন্তরীণ রোধ r, কার্বন রোধক কালার কোড, বিদ্যুৎ বিল kWh ও বাল্ব, শান্ট-মিটার ব্রিজ এবং কির্শফ।',
   },
+  {
+    id: 'gravitation',
+    nameBn: 'মহাকর্ষ ও অভিকর্ষ',
+    nameEn: 'Gravitation & Gravity',
+    paperInfo: '১ম পত্র, অধ্যায় ৬',
+    examHighlight: 'জবি ৮ + কৃষি ৬ + জাবি ৫০ = ৬৪টি প্রশ্ন',
+    typeCount: 5,
+    shortDesc:
+      'উচ্চতা-গভীরতায় g শর্টকাট, মুক্তিবেগ ও পতন বেগ, কেপলারের সূত্র ও কৃত্রিম উপগ্রহ, মহাকর্ষীয় প্রাবল্য-বিভব এবং ভূ-স্থির উপগ্রহ।',
+  },
+  {
+    id: 'geometric_optics',
+    nameBn: 'জ্যামিতিক আলোকবিজ্ঞান',
+    nameEn: 'Geometric Optics',
+    paperInfo: '২য় পত্র, অধ্যায় ৬',
+    examHighlight: 'জবি ৫ + কৃষি ৭ + জাবি ৫০ = ৬২টি প্রশ্ন',
+    typeCount: 6,
+    shortDesc:
+      'লেন্সের ক্ষমতা ও তুল্য ফোকাস, বিবর্ধন শর্টকাট, প্রতিসরণাঙ্ক-বেগ-আপাত গভীরতা, প্রিজম বিচ্যুতি, সংকট কোণ ও চোখের ত্রুটি-দূরবীক্ষণ।',
+  },
+  {
+    id: 'static_electricity',
+    nameBn: 'স্থির তড়িৎ',
+    nameEn: 'Static Electricity',
+    paperInfo: '২য় পত্র, অধ্যায় ২',
+    examHighlight: 'জবি ৩ + কৃষি ৫ + জাবি ৫২ = ৬০টি প্রশ্ন',
+    typeCount: 5,
+    shortDesc:
+      'কুলম্বের সূত্র ও শূন্য প্রাবল্য বিন্দু, বহু-চার্জের কেন্দ্রে শূন্য বিভব, ধারক সমবায় ও Q=CV, সঞ্চিত শক্তি ও গাউসের ফ্লাস্ক।',
+  },
+  {
+    id: 'nuclear_physics',
+    nameBn: 'পরমাণু ও নিউক্লিয়ার পদার্থবিজ্ঞান',
+    nameEn: 'Atomic & Nuclear Physics',
+    paperInfo: '২য় পত্র, অধ্যায় ৯',
+    examHighlight: 'জবি ১১ + কৃষি ৯ + জাবি ৩৯ = ৫৯টি প্রশ্ন',
+    typeCount: 6,
+    shortDesc:
+      'অর্ধায়ু ও গড় আয়ু শর্টকাট, বোর মডেল ব্যাসার্ধ-বেগ-শক্তি, ভরত্রুটি ও a.m.u., আইসোটোপ-আইসোটোন, কুরি-বেকেরেল ও ফিশন-ফিউশন।',
+  },
+  {
+    id: 'modern_physics',
+    nameBn: 'আধুনিক পদার্থবিজ্ঞানের সূচনা',
+    nameEn: 'Introduction to Modern Physics',
+    paperInfo: '২য় পত্র, অধ্যায় ৮',
+    examHighlight: 'জবি ৬ + কৃষি ২ + জাবি ৪৫ = ৫৩টি প্রশ্ন',
+    typeCount: 5,
+    shortDesc:
+      'আপেক্ষিকতা ট্রিপলেট হ্যাক, ভর-শক্তি ও ফোটন 1240/λ, আলোক-তড়িৎ ক্রিয়া, ডি-ব্রগলি-কম্পটন-অনিশ্চয়তা ও এক্স-রে।',
+  },
 ];
 
 export const TIER_LABELS: Record<PriorityTier, string> = {
